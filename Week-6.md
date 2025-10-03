@@ -31,7 +31,7 @@ Windows operating systems come in both 32-bit (x86) and 64-bit editions. A 32-bi
 
 Before installing Windows, it’s important to complete the eight preinstallation steps to avoid errors. The installation itself has three phases: deciding whether to upgrade or do a clean install, choosing a partition system, and completing the setup. In corporate environments, installations are often handled with automation and disk imaging to save time.
 
-One of the most critical tasks is protecting the registry. Always back it up when the system is stable and before making software or hardware changes. Windows updates are also key—Windows 10 and later do them automatically by default. For serious problems, the Windows Recovery Environment (WinRE) can be launched from installation media or from within Windows to access advanced troubleshooting tools.
+One of the most critical tasks is protecting the registry. Always back it up when the system is stable and before making software or hardware changes. Windows updates are also key Windows 10 and later do them automatically by default. For serious problems, the Windows Recovery Environment (WinRE) can be launched from installation media or from within Windows to access advanced troubleshooting tools.
 
 Several built-in tools help technicians manage and maintain systems:
 
