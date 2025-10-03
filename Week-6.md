@@ -44,5 +44,3 @@ Print Management: centralized printer control.
 Task Manager, Performance Monitor, Resource Monitor: used to check performance, compare it to a baseline, and monitor system health.
 
 Preventive maintenance is also a technician’s responsibility—this includes keeping the system patched, antivirus up to date, disks defragmented, and storage space free. Remote tools such as Remote Desktop and Remote Assistance allow technicians to help users from anywhere, and managing local or network accounts is a routine part of the job.
-
-Finally, technicians should also take care of themselves. Good rest, time management, and balancing work with nontechnical activities help avoid burnout and keep performance sharp.
