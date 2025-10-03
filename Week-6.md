@@ -1,6 +1,6 @@
 Core Utility Programs
 
-File Manager – Organizes files and folders, enabling users to copy, move, rename, and delete content. Windows offers multiple file explorers for documents, pictures, and music.
+- File Manager – Organizes files and folders, enabling users to copy, move, rename, and delete content. Windows offers multiple file explorers for documents, pictures, and music.
 
 - Image Viewer – Lets users preview, copy, and print images without launching a full editing program. Windows Photo Gallery is a built-in example.
 
