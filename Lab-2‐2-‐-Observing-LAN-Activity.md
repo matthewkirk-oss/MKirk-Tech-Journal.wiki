@@ -50,3 +50,10 @@ In this lab, I observed ICMP ping requests and responses between my workstation 
 - **Experience with Wireshark:** Wireshark is a powerful tool for network monitoring, allowing detailed inspection of network traffic and protocols. I used Wireshark last semester but never understood how it really worked until doing this.
 - **What I Learned:** The lab showed the importance of ARP in LAN communication and provided hands-on experience with Wireshark for traffic analysis. I learned a lot during this lab and I am more confident in a program I definitely wasn't before.
 
+## Questions to consider:
+
+What is a MAC address and what are its components?
+How to get a MAC address.
+What is Wireshark and how to use it. 
+How to find a protocol in Whireshark.
+
