@@ -22,6 +22,7 @@ In this lab, I observed ICMP ping requests and responses between my workstation 
   - Checked physical connections.
   - Ensured the default gateway was reachable.
   - Verified that no firewall was blocking ICMP packets.
+  - I'm not sure why this happened but it didn't get in the way of understanding the assignment.
 
 ## Observations and Analysis
 - **ARP Request:**
