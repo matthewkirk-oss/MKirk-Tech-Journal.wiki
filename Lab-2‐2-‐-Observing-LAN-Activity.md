@@ -44,8 +44,3 @@ In this lab, I observed ICMP ping requests and responses between my workstation 
 - **Understanding  MAC Addresses:** MAC addresses are crucial for local network communication as they uniquely identify network interfaces. The ARP process dynamically maps IP addresses to MAC addresses.
 - **Experience with Wireshark:** Wireshark is a powerful tool for network analysis, allowing detailed inspection of network traffic and protocols.
 - **Learning Points:** The lab reinforced the importance of ARP in LAN communication and provided hands-on experience with Wireshark for traffic analysis.
-
-## Next Steps
-- Further explore Wireshark features.
-- Practice analyzing different network protocols.
-- Consider setting up a controlled lab environment for more in-depth network analysis.
