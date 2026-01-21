@@ -1,7 +1,7 @@
 # Tech Journal Entry
 
 **Lab Date:** 1/21/2026 
-**Lab Title:** Observing Traffic in a Simple LAN
+**Lab 2-2:** Observing LAN Activity
 **Lab Objective:** Understand the role of MAC addresses in LAN communication, observe ARP communication, and introduce basic features of Wireshark and traffic analysis.
 
 ## Summary
