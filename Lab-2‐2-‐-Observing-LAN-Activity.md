@@ -50,5 +50,3 @@ In this lab, I observed ICMP ping requests and responses between my workstation 
 - **Experience with Wireshark:** Wireshark is a powerful tool for network analysis, allowing detailed inspection of network traffic and protocols.
 - **Learning Points:** The lab reinforced the importance of ARP in LAN communication and provided hands-on experience with Wireshark for traffic analysis.
 
-![markmap](https://github.com/user-attachments/assets/7b4f731c-18c2-4d81-a820-b750657105bf)
-
