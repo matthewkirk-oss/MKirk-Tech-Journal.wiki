@@ -36,10 +36,14 @@ In this lab, I observed ICMP ping requests and responses between my workstation 
   - Sender IP: `172.19.64.1`
   - Target MAC: `78:46:5c:91:57:89` (workstation NIC)
   - Target IP: `172.19.95.212`
+<img width="683" height="383" alt="Screenshot 2026-01-21 125842" src="https://github.com/user-attachments/assets/6a0404b7-9d2b-4bb6-b370-0f5aa0ab859a" />
+
 
 - **ICMP Echo (ping) Request after ARP:**
   - Source MAC: `78:46:5c:91:57:89` (workstation NIC)
   - Destination MAC: `00:00:5e:00:01:86` (gateway NIC)
+<img width="710" height="540" alt="Screenshot 2026-01-21 130541" src="https://github.com/user-attachments/assets/6435bcd9-c6ce-47df-aec4-32df0cf76a63" />
+
 
 ## Reflection
 - **Understanding  MAC Addresses:** MAC addresses are crucial for local network communication as they uniquely identify network interfaces. The ARP process dynamically maps IP addresses to MAC addresses.
