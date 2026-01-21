@@ -52,8 +52,14 @@ In this lab, I observed ICMP ping requests and responses between my workstation 
 
 ## Questions to consider:
 
-What is a MAC address and what are its components?
-How to get a MAC address.
-What is Wireshark and how to use it. 
-How to find a protocol in Whireshark.
+1. What is a MAC address and what are its components?
+    - A MAC address is a unique identifier assigned to network interfaces for communications on the physical network segment. It's made up of six pairs of hexadecimal digits, and includes a vendor-assigned portion and a unique serial number or the OUI which is the first 6 digits of the MAC Address.
 
+2. How to get a MAC address.
+    - Use the command ipconfig /all for Windows or ifconfig/ip a for Linux and MacOS to find the MAC address listed next to “Physical Address” or “ether.”
+
+3. What is Wireshark and how to use it. 
+    - Wireshark is a free network protocol analyzer that captures and displays live traffic from a selected interface. install it, pick the interface, click the shark fin button to start capturing, and apply display filters like “arp” to isolate traffic. You can observe each packet by clicking on them and expanding it's different components.
+
+4. How to find a protocol in Whireshark.
+    - Type the protocol name like arp, tcp, or dns in the display filter bar and press Enter to show only packets using that protocol.
