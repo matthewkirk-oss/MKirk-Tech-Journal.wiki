@@ -1,7 +1,7 @@
 # Tech Journal Entry
 
-**Lab Date:** [Insert Date]  
-**Lab Title:** Observing Traffic in a Simple LAN  
+**Lab Date:** 1/21/2026 
+**Lab Title:** Observing Traffic in a Simple LAN
 **Lab Objective:** Understand the role of MAC addresses in LAN communication, observe ARP communication, and introduce basic features of Wireshark and traffic analysis.
 
 ## Summary
@@ -15,7 +15,9 @@ In this lab, I observed ICMP ping requests and responses between my workstation 
 - `arp` - Wireshark Filter for ARP
 
 ## Problems and Troubleshooting
-- **Issue:** Encountered "request timed out" messages during the ping test.
+- **Issues:** Encountered "request timed out" messages during the ping test.
+<img width="1100" height="201" alt="Screenshot 2026-01-21 125157" src="https://github.com/user-attachments/assets/f4a855a8-871f-4aef-88fa-13197f9ae920" />
+
 - **Troubleshooting Steps:**
   - Checked physical connections.
   - Ensured the default gateway was reachable.
@@ -39,7 +41,7 @@ In this lab, I observed ICMP ping requests and responses between my workstation 
   - Destination MAC: `00:00:5e:00:01:86` (gateway NIC)
 
 ## Reflection
-- **Understanding of MAC Addresses:** MAC addresses are crucial for local network communication as they uniquely identify network interfaces. The ARP process dynamically maps IP addresses to MAC addresses.
+- **Understanding  MAC Addresses:** MAC addresses are crucial for local network communication as they uniquely identify network interfaces. The ARP process dynamically maps IP addresses to MAC addresses.
 - **Experience with Wireshark:** Wireshark is a powerful tool for network analysis, allowing detailed inspection of network traffic and protocols.
 - **Learning Points:** The lab reinforced the importance of ARP in LAN communication and provided hands-on experience with Wireshark for traffic analysis.
 
