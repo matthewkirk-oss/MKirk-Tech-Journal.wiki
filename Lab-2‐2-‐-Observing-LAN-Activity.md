@@ -7,7 +7,7 @@
 ## Summary
 In this lab, I observed ICMP ping requests and responses between my workstation and the default gateway using Wireshark. I recorded the MAC addresses involved in the communication and analyzed ARP traffic.
 
-## Commands and Instructions
+## Commands that were helpful:
 - `ipconfig /all` - Command to find Default Gateway
 - `ping 172.19.64.1` - Command to ping Default Gateway
 - `arp -d *` - Command to clear ARP cache
@@ -20,8 +20,8 @@ In this lab, I observed ICMP ping requests and responses between my workstation 
 
 - **Troubleshooting Steps:**
   - Checked physical connections.
-  - Ensured the default gateway was reachable.
-  - Verified that no firewall was blocking ICMP packets.
+  - Made sure the default gateway was reachable.
+  - Checked that no firewall was blocking ICMP packets.
   - I'm not sure why this happened but it didn't get in the way of understanding the assignment.
 
 ## Observations and Analysis
