@@ -1,6 +1,6 @@
 # Tech Journal Entry
 
-**Lab Date:** [Insert Date]  
+**Lab Date:** 2/3/2026
 **Lab:** Understanding Broadcast Domains on a Layer 2 LAN  
 **Lab Objective:** Observe ARP and layer 2 broadcasts, understand limitations of layer 2 LANs, introduce the need for routing to connect LANs, and observe how layer 2 headers change as packets cross from one LAN to another.
 
@@ -46,17 +46,3 @@ In this lab, I captured network traffic using Wireshark to see how my computer c
 
 ## Part III Note
 I was unable to complete Part III (capturing both sides of a ping with a partner) because I could not attend class on the day this portion was conducted. I apologize for missing this collaborative exercise. I understand this part would have shown me how MAC addresses remain the same when both devices are on the same LAN, demonstrating direct Layer 2 communication without needing a gateway.
-
-## Questions to consider:
-
-1. **What is the difference between a MAC address and an IP address?**
-    - A MAC address is a hardware address that only works on your local network (like a house number on your street). An IP address is a logical address that works across the entire internet (like your full mailing address with city and zip code). MAC addresses change at every router hop, but IP addresses stay the same from source to destination.
-
-2. **Why can't you reach Google's MAC address directly?**
-    - Google is on a different network segment. MAC addresses are not routable - they only have meaning on the local broadcast domain. To reach Google, your traffic must go through your default gateway, which is why the destination MAC on your outbound packet is the gateway, not Google. The gateway then handles getting your packet to the next network.
-
-3. **What happens when you try to ping an IP on a different subnet?**
-    - Your computer checks the destination IP against its own subnet mask. If it determines the target is on a different network, it does not try to ARP for that IP directly. Instead, it sends the packet to the default gateway's MAC address. The gateway is responsible for forwarding the packet toward its destination. This is why my ping to 192.168.1.100 showed a destination MAC of the gateway, not the instructor's MAC.
-
-4. **How do you identify if a MAC address belongs to a gateway?**
-    - Look at the destination MAC when sending traffic to a remote IP. If the destination MAC is not the target device's MAC (which you wouldn't know anyway for remote networks), but rather your gateway's MAC, that confirms the traffic is being routed. In my case, the gateway MAC `00:00:5e:00:01:86` is a VRRP virtual MAC address, which is used for router redundancy.
