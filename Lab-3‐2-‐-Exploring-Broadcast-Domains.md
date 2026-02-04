@@ -36,6 +36,10 @@ In this lab, I captured network traffic using Wireshark to see how my computer c
 **Analysis:** The source MAC is not Google's MAC address because Google is on a remote network. My computer cannot reach Google directly at Layer 2. Instead, the packet came from my default gateway's MAC address. The gateway received the reply from Google and forwarded it to me. This shows that MAC addresses are local-only and change at every network hop, while IP addresses stay the same end-to-end.
 
 **Ping Attempt to Instructor (192.168.1.100):**
+
+<img width="415" height="148" alt="Screenshot 2026-02-04 160825" src="https://github.com/user-attachments/assets/0087cde0-23f1-4f85-b09d-bcfc7515c48a" />
+
+
 - Source MAC: `78:46:5c:91:57:89` (my workstation NIC)
 - Destination MAC: `00:00:5e:00:01:86` (gateway VRRP virtual router)
 - Result: Request timed out (no reply received)
