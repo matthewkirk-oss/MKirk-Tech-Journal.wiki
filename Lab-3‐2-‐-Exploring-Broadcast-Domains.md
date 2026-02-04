@@ -25,6 +25,7 @@ In this lab, I captured network traffic using Wireshark to see how my computer c
 
 **ICMP Echo Reply from Google (8.8.8.8):**
 <img width="433" height="187" alt="Screenshot 2026-02-04 160228" src="https://github.com/user-attachments/assets/970cea8f-d50e-43ac-889e-efef870f905b" />
+
 - Source MAC: `4c:6d:6b:1a:df:3c` (Juniper gateway NIC - not Google!)
 - Destination MAC: `78:46:5c:91:57:89` (my workstation NIC)
 - Source IP: `8.8.8.8` (Google's actual IP address)
