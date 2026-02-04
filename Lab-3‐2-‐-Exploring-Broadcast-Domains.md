@@ -11,7 +11,6 @@ In this lab, I captured network traffic using Wireshark to see how my computer c
 - `ping 8.8.8.8` - Command to ping Google Public DNS
 - `ping 192.168.1.100` - Command attempted to ping instructor IP
 - `icmp` - Wireshark Filter for ICMP traffic
-- `ipconfig` - Command to find my IP address
 
 ## Problems and Troubleshooting
 - **Issues:** Wireshark captured nothing on first attempt. Also encountered "request timed out" when pinging the instructor IP.
@@ -22,9 +21,10 @@ In this lab, I captured network traffic using Wireshark to see how my computer c
   - Realized the instructor IP was for a different classroom (Ireland 017) and I am in a different room with a different subnet
   - The timeout actually demonstrated correct routing behavior - my PC sent the packet to the gateway instead of trying to reach the remote IP directly
 
-## Observations and Analysis
+## Observations
 
 **ICMP Echo Reply from Google (8.8.8.8):**
+<img width="433" height="187" alt="Screenshot 2026-02-04 160228" src="https://github.com/user-attachments/assets/970cea8f-d50e-43ac-889e-efef870f905b" />
 - Source MAC: `4c:6d:6b:1a:df:3c` (Juniper gateway NIC - not Google!)
 - Destination MAC: `78:46:5c:91:57:89` (my workstation NIC)
 - Source IP: `8.8.8.8` (Google's actual IP address)
