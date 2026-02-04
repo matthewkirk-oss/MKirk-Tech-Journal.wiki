@@ -1,130 +1,62 @@
-# Networking Lab: Broadcast Domains & ARP
+# Tech Journal Entry
 
-&gt; **Lab Date:** [Insert Date]  
-&gt; **Student:** [Your Name]  
-&gt; **Note:** I was unable to attend class for Part III of this lab. My apologies for the incomplete work.
+**Lab Date:** [Insert Date]  
+**Lab:** Understanding Broadcast Domains on a Layer 2 LAN  
+**Lab Objective:** Observe ARP and layer 2 broadcasts, understand limitations of layer 2 LANs, introduce the need for routing to connect LANs, and observe how layer 2 headers change as packets cross from one LAN to another.
 
----
+## Summary
+In this lab, I captured network traffic using Wireshark to see how my computer communicates with remote networks. I pinged Google's DNS server to observe how MAC addresses work when sending traffic outside my local network. I also attempted to ping an instructor's computer in a different subnet to see how my PC handles traffic destined for other networks.
 
-## What This Lab Was About (In Plain English)
+## Commands that were helpful:
+- `ping 8.8.8.8` - Command to ping Google Public DNS
+- `ping 192.168.1.100` - Command attempted to ping instructor IP
+- `icmp` - Wireshark Filter for ICMP traffic
+- `ipconfig` - Command to find my IP address
 
-This lab helped me understand how computers talk to each other on a network. Specifically:
-- How your computer finds other devices on the same network (ARP)
-- Why you can't just "talk" directly to computers on the internet
-- How your router/gateway acts like a "post office" for messages going outside your local area
+## Problems and Troubleshooting
+- **Issues:** Wireshark captured nothing on first attempt. Also encountered "request timed out" when pinging the instructor IP.
 
-**Key takeaway:** MAC addresses only work *within* your local network. To reach the internet, your messages go through a gateway, and the MAC addresses change at every stop.
+- **Troubleshooting Steps:**
+  - Restarted Wireshark with administrative privileges
+  - Selected the correct active interface with traffic
+  - Realized the instructor IP was for a different classroom (Ireland 017) and I am in a different room with a different subnet
+  - The timeout actually demonstrated correct routing behavior - my PC sent the packet to the gateway instead of trying to reach the remote IP directly
 
----
+## Observations and Analysis
 
-## Part I: Pinging Google (8.8.8.8)
+**ICMP Echo Reply from Google (8.8.8.8):**
+- Source MAC: `4c:6d:6b:1a:df:3c` (Juniper gateway NIC - not Google!)
+- Destination MAC: `78:46:5c:91:57:89` (my workstation NIC)
+- Source IP: `8.8.8.8` (Google's actual IP address)
+- Destination IP: `172.19.95.212` (my workstation IP)
 
-### What I Did
-I opened Wireshark to watch my network traffic, then pinged Google's public DNS server (8.8.8.8). This let me see what actually happens when my computer tries to reach the internet.
+**Analysis:** The source MAC is not Google's MAC address because Google is on a remote network. My computer cannot reach Google directly at Layer 2. Instead, the packet came from my default gateway's MAC address. The gateway received the reply from Google and forwarded it to me. This shows that MAC addresses are local-only and change at every network hop, while IP addresses stay the same end-to-end.
 
-### What I Found
+**Ping Attempt to Instructor (192.168.1.100):**
+- Source MAC: `78:46:5c:91:57:89` (my workstation NIC)
+- Destination MAC: `00:00:5e:00:01:86` (gateway VRRP virtual router)
+- Result: Request timed out (no reply received)
 
-| Field | Value | What It Means |
-|-------|-------|---------------|
-| **Source MAC** | `4c:6d:6b:1a:df:3c` | My **gateway's** MAC address (a Juniper router) |
-| **Destination MAC** | `78:46:5c:91:57:89` | **My computer's** MAC address |
-| **Source IP** | `8.8.8.8` | Google's DNS server (the actual sender) |
-| **Destination IP** | `172.19.95.212` | My computer's IP address |
+**Analysis:** Even though the ping failed, it demonstrated correct behavior. My computer recognized that 192.168.1.100 is on a different subnet (192.168.1.x vs my 172.19.95.x). Instead of trying to ARP for the instructor's MAC directly, it sent the frame to the default gateway MAC address. The gateway either could not route to that network or the instructor PC was unreachable.
 
-### The "Wait, What?" Moment
+## Reflection
+- **Understanding Broadcast Domains:** I learned that MAC addresses only work within a single broadcast domain (local network). When traffic needs to go to another network, it must go through a router/gateway. The MAC address in the frame is always the next hop, not the final destination.
+- **Experience with Wireshark:** I am getting more comfortable using display filters to find specific traffic. I can now identify Ethernet headers and understand what the source and destination MAC addresses represent in different contexts.
+- **What I Learned:** This lab showed me the difference between Layer 2 (MAC) and Layer 3 (IP) addressing. I now understand why we need routers - they bridge different broadcast domains. The "failed" ping to the instructor actually taught me more than a successful one would have because I could see my PC making the right decision to use the gateway.
 
-**Q: Is that source MAC address Google's MAC?**  
-**A: Nope!** Here's the thing: Google is on the other side of the world. I can't reach their MAC address directly because MAC addresses only work on *local* networks (like your house or classroom).
+## Part III Note
+I was unable to complete Part III (capturing both sides of a ping with a partner) because I could not attend class on the day this portion was conducted. I apologize for missing this collaborative exercise. I understand this part would have shown me how MAC addresses remain the same when both devices are on the same LAN, demonstrating direct Layer 2 communication without needing a gateway.
 
-Instead, my computer sent the message to my **default gateway** (the router with MAC `4c:6d:6b:1a:df:3c`). The gateway then forwards it to Google. When Google replies, the gateway receives it and passes it back to me.
+## Questions to consider:
 
-**Think of it like this:**  
-- **MAC addresses** = House addresses on your street (local only)  
-- **IP addresses** = Full mailing addresses (works everywhere)  
-- **Gateway** = Your local post office that knows how to get mail to other cities
+1. **What is the difference between a MAC address and an IP address?**
+    - A MAC address is a hardware address that only works on your local network (like a house number on your street). An IP address is a logical address that works across the entire internet (like your full mailing address with city and zip code). MAC addresses change at every router hop, but IP addresses stay the same from source to destination.
 
----
+2. **Why can't you reach Google's MAC address directly?**
+    - Google is on a different network segment. MAC addresses are not routable - they only have meaning on the local broadcast domain. To reach Google, your traffic must go through your default gateway, which is why the destination MAC on your outbound packet is the gateway, not Google. The gateway then handles getting your packet to the next network.
 
-## Part II: Trying to Ping the Instructor's Computer
+3. **What happens when you try to ping an IP on a different subnet?**
+    - Your computer checks the destination IP against its own subnet mask. If it determines the target is on a different network, it does not try to ARP for that IP directly. Instead, it sends the packet to the default gateway's MAC address. The gateway is responsible for forwarding the packet toward its destination. This is why my ping to 192.168.1.100 showed a destination MAC of the gateway, not the instructor's MAC.
 
-### What I Did
-I tried to ping the instructor's IP address (`192.168.1.100`) from the lab instructions.
-
-### What Happened
-The ping **timed out** (no response). But I still captured interesting traffic in Wireshark!
-
-### What I Found
-
-| Field | Value | What It Means |
-|-------|-------|---------------|
-| **Source MAC** | `78:46:5c:91:57:89` | My computer |
-| **Destination MAC** | `00:00:5e:00:01:86` | My **gateway** (VRRP virtual router) |
-
-### Why This Actually Makes Sense
-
-I realized I'm in a **different classroom** than the one in the instructions (Ireland 017). My computer is on the `172.19.x.x` network, but `192.168.1.100` is on the `192.168.1.x` network.
-
-**What my computer did:**
-1. Saw that `192.168.1.100` starts with `192.168` (different from my `172.19`)
-2. Said "That's not on my street, I need to send this to the post office"
-3. Sent the ping to my gateway (`00:00:5e:00:01:86`) instead of trying to find the instructor's MAC directly
-
-**Why it timed out:**
-- The gateway probably couldn't route to that specific network, or
-- The instructor's computer blocked the ping, or  
-- I'm literally in the wrong building for that IP address!
-
-**The lesson:** Even though the ping "failed," it perfectly demonstrated how computers use gateways to reach other networks. My computer behaved correctly—it knew it couldn't reach `192.168.1.100` directly.
-
----
-
-## Part III: Capture Both Sides of a Ping
-
-**Status:** *Not completed*  
-**Reason:** I was unable to attend class on the day this portion was conducted. I apologize for missing this collaborative exercise.
-
-**What I would have learned:**
-- How MAC addresses look the same when both computers are on the same LAN
-- That within a broadcast domain, devices talk directly to each other without needing a gateway
-- How to compare Wireshark captures from two different machines
-
----
-
-## Key Terms I Learned
-
-| Term | Simple Definition |
-|------|-------------------|
-| **MAC Address** | A unique hardware address burned into your network card. Only works on your local network (like a house number on your street). |
-| **IP Address** | A logical address assigned to your computer. Works across the entire internet (like your full mailing address). |
-| **Gateway** | The "exit door" of your local network. Any traffic going outside your local area goes through here first. |
-| **Broadcast Domain** | The area where devices can find each other without a router. Usually one subnet (like your classroom). |
-| **ARP** | Address Resolution Protocol. How your computer asks "Who has this IP address? Tell me your MAC!" |
-| **VRRP/HSRP** | Protocols that let multiple routers share a virtual MAC address. If one router dies, another takes over instantly. |
-
----
-
-## Troubleshooting Notes
-
-| Problem | Solution |
-|---------|----------|
-| Wireshark captured nothing | Run Wireshark as Administrator and select the correct active interface (look for the one with moving traffic bars) |
-| Ping timed out | Check if target is on same subnet. Different subnet = goes through gateway. If gateway can't route there, check if you have the right IP address. |
-
----
-
-## Commands Reference
-
-```bash
-# Check your IP address (Windows)
-ipconfig
-
-# Check your IP address (Linux/Mac)
-ip addr
-# or
-ifconfig
-
-# Test connectivity to another device
-ping [IP_ADDRESS]
-
-# Ping Google DNS (tests internet connectivity)
-ping 8.8.8.8
+4. **How do you identify if a MAC address belongs to a gateway?**
+    - Look at the destination MAC when sending traffic to a remote IP. If the destination MAC is not the target device's MAC (which you wouldn't know anyway for remote networks), but rather your gateway's MAC, that confirms the traffic is being routed. In my case, the gateway MAC `00:00:5e:00:01:86` is a VRRP virtual MAC address, which is used for router redundancy.
